@@ -538,6 +538,26 @@ body::before {
     100% { opacity: 0; }
 }
 
+.currency-notice {
+    background: rgba(240, 180, 41, 0.05);
+    border: 1px solid var(--gold-dim);
+    border-left: 3px solid var(--gold);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gold-dim);
+    line-height: 1.6;
+}
+
+.currency-notice-label {
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
 .pricing-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -761,7 +781,7 @@ body::before {
     }
     .module-content { padding: 1.5rem; }
     .data-grid { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
-    .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
     .examples-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .module-content > div[style*="grid-template-columns"] {
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
