@@ -3,296 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Draemun — digital artist, OCs, commissions and links.">
+    <meta name="theme-color" content="#0c0800">
     <title>Draemun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/overlays.css">
+    <link rel="stylesheet" href="styles/effects.css">
 </head>
-<body class="crt-flicker">
-    <div class="matrix-bg" id="matrix">
-    </div>
+<body>
+    <canvas class="matrix-bg" id="matrix" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <div class="terminal-border">
-            <div class="corner-bl"></div>
-            <div class="corner-br"></div>
-            <div class="header-terminal">
-                <span>NEURAL_INTERFACE.SYS :: DRAEMUN</span>
-                <span>&#9679;&nbsp;ONLINE</span>
-                <div class="signal-bars">
-                    <div style="height:6px"></div>
-                    <div style="height:10px"></div>
-                    <div style="height:14px"></div>
-                    <div style="height:18px"></div>
-                    <div style="height:22px"></div>
-                </div>
-            </div>
-
-            <div class="hero">
-                <div class="glitch-container">
-                    <h1 class="glitch-title">
-                        DRAEMUN
-                    </h1>
-                </div>
-                <div style="color: var(--gold-dim); margin-top: 1rem; font-family: 'Orbitron', monospace;">
-                    [ CHAOS_PROTOCOL INITIATED ]
-                </div>
-            </div>
-
-            <div class="status-bar">
-                <div class="status-item">
-                    <div class="status-dot"></div>
-                    <span>I_DRAW_STUFF</span>
-                </div>
-                <div class="status-item">
-                    <div class="status-dot" style="background: var(--gold-dim);"></div>
-                    <span>ADULT | DUMBASS_CERTIFIED</span>
-                </div>
-                <div class="status-item">
-                    <div class="status-dot" style="background: var(--gold);"></div>
-                    <span>THEY/THEM | CHAOS_ENTHUSIAST</span>
-                </div>
-            </div>
-
-            <div class="data-grid">
-                <div class="module">
-                    <div class="module-header">SYSTEM_INFO.LOG</div>
-                    <div class="module-content">
-                        <div class="section-divider">SYSTEM LOG</div>
-                        <div class="data-line">Professional silly goose & part-time functional adult</div>
-                        <div class="data-line">Computer engineering student (somehow surviving)</div>
-                        <div class="data-line">Professional yapper</div>
-                        <div class="data-line">Powered by FuzeTea, spite, and hyperfixations</div>
-
-                        <div class="mood-display">
-                            <div style="color: var(--blood-red); font-size: 0.8rem; margin-bottom: 0.5rem;">CURRENT STATUS:</div>
-                            <div class="mood-text">AAAAAAAAA</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">CURRENT_HYPERFIXATIONS.EXE</div>
-                    <div class="module-content">
-                        <div class="section-divider">ACTIVE PROCESSES</div>
-                        <div class="data-line">Terraria</div>
-                        <div class="data-line">ULTRAKILL</div>
-                        <div class="data-line">Pokemon</div>
-                        <div class="data-line">Palworld</div>
-                        <div class="data-line">Starset</div>
-                        <div class="data-line">Cyberpunk2077</div>
-                        <div style="margin-top: 1rem; color: var(--gold-dim); font-style: italic;">
-                            [STATUS] I may be cooked
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="data-grid">
-                <div class="module">
-                    <div class="module-header">ART_PROTOCOLS.DLL</div>
-                    <div class="module-content">
-                        <div class="section-divider">ART INFO</div>
-                        <div class="data-line">Digital artist</div>
-                        <div class="data-line">Mostly OCs (and whatever else my brain feels like cooking)</div>
-                        <div class="data-line">Art trades: Ask, I might consider it when I got time</div>
-                        <div style="margin-top: 1rem; color: var(--gold-dim); font-style: italic;">
-                            [WARNING] I will ramble about my silly lil guys for hours
-                        </div>
-                        <button onclick="toggleCommissions()" class="neural-link">ACCESS COMMISSION_DATA</button>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">NEURAL_LINKS.NET</div>
-                    <div class="module-content">
-                        <div class="section-divider">LINKS</div>
-                        <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
-                            <a href="https://toyhou.se/Draemun" class="link-node">
-                                <div class="link-title">TOYHOUSE</div>
-                                <div class="link-desc">Character Database</div>
-                            </a>
-                            <a href="https://artfight.net/~Draemun" class="link-node">
-                                <div class="link-title">ARTFIGHT</div>
-                                <div class="link-desc">Combat Protocol</div>
-                            </a>
-                            <a href="https://discordapp.com/users/514314774331523083" class="link-node">
-                                <div class="link-title">DISCORD</div>
-                                <div class="link-desc">Yap Module</div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <a href="https://youtu.be/AGsjA1pXajk" target="_blank" class="music-bar">
-                <iframe src="https://www.youtube.com/embed/AGsjA1pXajk" frameborder="0" style="position:absolute;width:1px;height:1px;opacity:0.001;"></iframe>
-                <span class="music-icon"><i class="fas fa-compact-disc"></i></span>
-                <span class="music-text">Przybyłowicz · Adamczyk · Leonard-Morgan &nbsp;·&nbsp; <em>The Rebel Path (Cello Version)</em></span>
-            </a>
-            <div class="page-footer">
-                <span>SYS::DRAEMUN_NODE</span>
-                <span>I:S::K:F</span>
+    <main class="container">
+        <div class="terminal-border" id="app">
+            <div class="boot">
+                <div class="boot-line">&gt; NEURAL_INTERFACE.SYS</div>
+                <div class="boot-line">&gt; LOADING CONTENTS<span class="boot-dots"></span></div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="modal-overlay" id="commissionsModal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <div class="modal-title">COMMISSION_PROTOCOLS.EXE</div>
-                <button class="close-btn" onclick="closeCommissions()">CLOSE</button>
-            </div>
-            <div class="module">
-                <div class="module-header">COMMISSION_PROTOCOLS.EXE</div>
-                <div class="module-content">
-                    <div class="currency-notice">
-                        <span class="currency-notice-label">⋗ NOTICE</span>
-                        Due to PayPal and currency conversion fees eating into earnings, all prices are now listed in euros. I apologize for any inconvenience, feel free to ask if you have questions or concerns.
-                    </div>
+    <noscript>
+        <p class="noscript">This page needs JavaScript to load its contents.</p>
+    </noscript>
 
-                    <div style="color: var(--gold); margin-bottom: 1rem; font-weight: bold;">
-                        ⋗ PAYMENT VIA PAYPAL | READ all terms before commissioning
-                    </div>
-
-                    <div class="pricing-grid">
-                        <div class="price-tier">
-                            <div class="tier-header">SKETCH</div>
-                            <div class="price-item">Headshot: <span class="price">€3</span></div>
-                            <div class="price-item">Half body: <span class="price">€5</span></div>
-                            <div class="price-item">Full body: <span class="price">€7</span></div>
-                            <div class="price-item">Human full body: <span class="price">€10</span></div>
-                        </div>
-
-                        <div class="price-tier">
-                            <div class="tier-header">LINEART</div>
-                            <div class="price-item">Headshot: <span class="price">€6</span></div>
-                            <div class="price-item">Half body: <span class="price">€8</span></div>
-                            <div class="price-item">Full body: <span class="price">€10</span></div>
-                            <div class="price-item">Human full body: <span class="price">€13</span></div>
-                        </div>
-
-                        <div class="price-tier">
-                            <div class="tier-header">FLATS</div>
-                            <div class="price-item">Headshot: <span class="price">€10</span></div>
-                            <div class="price-item">Half body: <span class="price">€13</span></div>
-                            <div class="price-item">Full body: <span class="price">€15</span></div>
-                            <div class="price-item">Human full body: <span class="price">€20</span></div>
-                        </div>
-
-                        <div class="price-tier">
-                            <div class="tier-header">RENDERED</div>
-                            <div class="price-item">Headshot: <span class="price">€15</span></div>
-                            <div class="price-item">Half body: <span class="price">€20</span></div>
-                            <div class="price-item">Full body: <span class="price">€25</span></div>
-                            <div class="price-item">Human full body: <span class="price">€30</span></div>
-                        </div>
-
-                        <div class="price-tier">
-                            <div class="tier-header">CALLIGRAPHY STYLE</div>
-                            <div class="price-item">Full body: <span class="price">€40</span></div>
-                            <div class="tier-note">Works best as a full body and with no humans. I can attempt lower tiers on request, but results may vary. No complex backgrounds.</div>
-                        </div>
-                    </div>
-
-                    <div class="examples-section">
-                        <div class="section-title">ART EXAMPLES</div>
-                        <div class="examples-grid">
-                            <div class="example-item">
-                                <div class="example-type">SKETCH</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/sketch.png" alt="Sketch Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">SKETCH + FLATS</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/sketch%20%2B%20flats.png" alt="Colored Sketch Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">SKETCH + FLATS (HUMAN)</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/human%20%2B%20flats.png" alt="Human Sketch + Flats Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">LINEART</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/lineart.png" alt="Lineart Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">FLATS</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/Alisea.png" alt="Flats Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">FLATS (HUMAN)</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/human%20flats.png" alt="Human Flats Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">HEADSHOT (MONO)</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/headshot%20monochrome.png" alt="Headshot Monochrome Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">FULL RENDER</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/full%20render.png" alt="Full Render Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">FULL RENDER (HUMAN)</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/full%20render%20human.png" alt="Full Render Human Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">FULL RENDER + BG</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/full%20render%20%2B%20bg.png" alt="Full Render + BG Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                            <div class="example-item">
-                                <div class="example-type">CALLIGRAPHY</div>
-                                <img src="https://file.garden/ahBwaoAZ2n1VWUVi/calligraphy.png" alt="Calligraphy Style Example" class="example-image" onclick="openImageZoom(this)">
-                            </div>
-                        </div>
-                        <div style="text-align: center; margin-top: 1rem; color: var(--gold-dim); font-style: italic;">
-                            Always feel free to ask for examples, I don't update those often.
-                        </div>
-                    </div>
-
-                    <div class="extras-section">
-                        <div class="section-title">EXTRAS</div>
-                        <div class="data-line">Simple Background (Gradient/Monochrome/Shapes): Free</div>
-                        <div class="data-line">Background: +5 to +10 depending on complexity</div>
-                    </div>
-
-                    <div class="will-draw">
-                        <div class="section-title">I WILL DRAW...</div>
-                        <div class="data-line">Creatures / Dragons</div>
-                        <div class="data-line">Ferals / Anthros</div>
-                        <div class="data-line">Pokemon, Fakemon, Pokemon fusions</div>
-                        <div class="data-line">Custom Characters</div>
-                        <div class="data-line">Humans (depending on complexity)</div>
-                        <div class="data-line">If it isn't listed here, honestly just ask!</div>
-                    </div>
-
-                    <div class="wont-draw">
-                        <div class="section-title" style="color: var(--blood-red);">I WILL NOT DRAW...</div>
-                        <div class="data-line" style="color: var(--blood-red);">Adult content (gore included)</div>
-                        <div class="data-line" style="color: var(--blood-red);">Anything against common sense</div>
-                    </div>
-
-                    <div class="terms-section">
-                        <div class="section-title">TERMS OF SERVICE</div>
-                        <div class="data-line">Alternative payment methods: Steam Credit or Nintendo Switch Credit</div>
-                        <div class="data-line">Please do not rush me. I'll get your art done as fast as possible!</div>
-                        <div class="data-line">Commissions are for personal use only and they cannot be distributed or reproduced</div>
-                        <div class="data-line">Feed my art to a Gen AI and I'm feeding you to the olives.</div>
-                        <div class="data-line">The artwork cannot be altered without written consent</div>
-                        <div class="data-line">No refunds unless I'm unable to finish (full refund in that case)<br>I will keep in touch through the whole process.</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="system-footer">
-                <div style="margin-bottom: 1rem;">CONNECTION ESTABLISHED</div>
-                <div style="color: var(--gold-dark); font-size: 0.8rem;">I:S::K:F</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="zoom-overlay" id="imageZoom">
-        <button class="zoom-close" onclick="closeImageZoom()">CLOSE</button>
-        <img class="zoom-image" id="zoomedImage" src="" alt="Zoomed Art">
-    </div>
-
-    <script src="script.js"></script>
+    <script type="module" src="src/main.js"></script>
 </body>
 </html>
