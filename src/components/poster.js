@@ -1,7 +1,12 @@
+import { listItems, loadContent } from '../content.js';
 import { el, reducedMotion } from '../dom.js';
 
 const STORAGE_KEY = 'pear-praises';
 const POLL_WITHIN = 5;
+const PRELOAD = 3;
+const TEXT_TIME = 6000;
+const PICTURE_TIME = 8000;
+const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)\)/;
 
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
 
@@ -30,6 +35,14 @@ function saveCount(count) {
     }
 }
 
+async function loadMemes(name) {
+    const { blocks } = await loadContent(name);
+    return listItems(blocks)
+        .map(item => item.text.match(IMAGE))
+        .filter(Boolean)
+        .map(([, alt, src]) => el('img', { class: 'poster-picture', loading: 'lazy', src, alt }));
+}
+
 function rainPears(src) {
     const rain = el('div', { class: 'pear-rain', 'aria-hidden': 'true' }, Array.from({ length: 45 }, () => {
         const pear = el('img', { src, alt: '' });
@@ -53,18 +66,19 @@ export function Poster(meta) {
         el('img', { src: meta.poster_art, alt: meta.poster_alt }),
         crown,
     ]);
-    const poll = meta.poster_poll && el('img', { class: 'poster-poll', src: meta.poster_poll, alt: meta.poster_poll_alt });
+    const poll = meta.poster_poll && el('img', { class: 'poster-picture', src: meta.poster_poll, alt: meta.poster_poll_alt });
     const bubble = el('div', { class: 'poster-bubble' });
     const counter = el('span', { class: 'poster-count' });
     const box = el('div', { class: 'poster-box' }, [bubble, art]);
     let count = loadCount();
+    let memes = [];
     let queue = [];
     let last;
     let timer;
 
     const say = lines => {
-        bubble.classList.toggle('has-poll', lines.includes(poll));
-        bubble.replaceChildren(...lines.map(line => line === poll ? poll : el('p', { text: line })));
+        bubble.classList.toggle('has-picture', lines.some(line => line instanceof Element));
+        bubble.replaceChildren(...lines.map(line => line instanceof Element ? line : el('p', { text: line })));
     };
     const greet = () => {
         bubble.removeAttribute('aria-live');
@@ -75,6 +89,17 @@ export function Poster(meta) {
         bubble.setAttribute('aria-live', 'polite');
         say(lines);
         timer = setTimeout(greet, duration);
+    };
+    const preload = () => {
+        for (const reply of queue.slice(-PRELOAD)) {
+            if (reply instanceof Element) reply.loading = 'eager';
+        }
+    };
+    const fillQueue = () => {
+        queue = shuffle([...thanks, ...memes]);
+        if (queue[queue.length - 1] === last) queue.reverse();
+        if (poll) queue.splice(Math.max(0, queue.length - Math.floor(Math.random() * POLL_WITHIN)), 0, poll);
+        preload();
     };
     const showCount = () => {
         counter.textContent = count > 0 ? `x${count}` : '';
@@ -104,19 +129,23 @@ export function Poster(meta) {
         if (count % secret === 0) {
             if (!reducedMotion) rainPears(meta.poster_art);
             sayFor(splitLines(meta.poster_secret_says.replace('{count}', count)), 10000);
-        } else if (thanks.length > 0) {
-            if (queue.length === 0) {
-                queue = shuffle(thanks);
-                if (queue[queue.length - 1] === last) queue.reverse();
-                if (poll) queue.splice(Math.max(0, queue.length - Math.floor(Math.random() * POLL_WITHIN)), 0, poll);
-            }
+        } else if (queue.length > 0) {
             last = queue.pop();
-            sayFor([last], 6000);
+            sayFor([last], last instanceof Element ? PICTURE_TIME : TEXT_TIME);
+            if (queue.length === 0) fillQueue();
+            else preload();
         }
     };
 
     greet();
     showCount();
+    fillQueue();
+    if (meta.poster_memes) {
+        loadMemes(meta.poster_memes).then(loaded => {
+            memes = loaded;
+            fillQueue();
+        }).catch(console.error);
+    }
 
     return el('div', { class: 'poster' }, [
         el('div', { class: 'poster-stage' }, [
