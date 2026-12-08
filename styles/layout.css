@@ -79,62 +79,6 @@
     color: var(--gold-text);
 }
 
-.header-battery {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--gold-text);
-}
-
-.header-battery[hidden],
-.battery-bolt[hidden] {
-    display: none;
-}
-
-.battery-bolt {
-    font-size: 9px;
-    color: var(--gold);
-}
-
-.battery-shell {
-    position: relative;
-    width: 24px;
-    height: 12px;
-    padding: 2px;
-    border: 1px solid var(--gold-dim);
-}
-
-.battery-shell::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    right: -4px;
-    width: 2px;
-    height: 6px;
-    background: var(--gold-dim);
-}
-
-.battery-shell + span {
-    margin-left: 3px;
-}
-
-.battery-fill {
-    display: block;
-    height: 100%;
-    background: var(--gold);
-}
-
-.is-low {
-    color: var(--blood-red);
-}
-
-.is-low .battery-fill {
-    background: var(--blood-red);
-}
-
 .header-online {
     color: var(--gold);
 }
