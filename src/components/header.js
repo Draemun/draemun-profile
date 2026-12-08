@@ -1,8 +1,20 @@
 import { el } from '../dom.js';
 
-function SignalBars() {
-    return el('div', { class: 'signal-bars', 'aria-hidden': 'true' },
-        [6, 10, 14, 18, 22].map(height => el('span', { style: `height:${height}px` })));
+function Connection() {
+    const label = el('span', { class: 'header-online' });
+    const node = el('span', { class: 'header-connection' }, [
+        label,
+        el('span', { class: 'signal-bars', 'aria-hidden': 'true' },
+            [6, 10, 14, 18, 22].map(height => el('span', { style: `height:${height}px` }))),
+    ]);
+    const update = () => {
+        label.textContent = navigator.onLine ? '● ONLINE' : '○ OFFLINE';
+        node.classList.toggle('is-offline', !navigator.onLine);
+    };
+    update();
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return node;
 }
 
 function Clock() {
@@ -47,8 +59,7 @@ export function TerminalHeader(meta) {
         el('div', { class: 'header-meta' }, [
             Clock(),
             Battery(),
-            el('span', { class: 'header-online', text: '● ONLINE' }),
-            SignalBars(),
+            Connection(),
         ]),
     ]);
 }
