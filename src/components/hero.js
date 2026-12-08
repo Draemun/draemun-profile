@@ -1,4 +1,5 @@
 import { el, reducedMotion } from '../dom.js';
+import { attachFrame } from '../hud/frame.js';
 import { inline } from '../markdown.js';
 
 function typewrite(node, text) {
@@ -30,7 +31,7 @@ export function Hero(meta, statusItems) {
             el('h1', { class: 'glitch-title', 'data-text': meta.name, text: meta.name }),
             el('p', { class: 'hero-tagline', 'aria-label': meta.tagline }, [typed]),
         ]),
-        el('div', { class: 'hud-hazard', 'aria-hidden': 'true' }),
+        attachFrame(el('div', { class: 'hud-divider', 'aria-hidden': 'true' }), { shape: 'divider' }),
         statusItems.length > 0 && StatusBar(statusItems),
     ]);
 }

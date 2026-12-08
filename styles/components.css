@@ -34,7 +34,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.1rem 1.25rem 1.5rem;
+    padding: 1.1rem 1.25rem 2.25rem;
 }
 
 .section-divider {
@@ -485,7 +485,7 @@
 
 @media (min-width: 768px) {
     .module-header { padding: 1rem 1.5rem; }
-    .module-content { padding: 1.5rem 1.75rem 1.75rem; }
+    .module-content { padding: 1.5rem 1.75rem 2.5rem; }
     .gallery { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
 }
 

@@ -23,14 +23,40 @@
     transition: stroke 0.3s ease;
 }
 
-.hud-frame-accent {
-    stroke: var(--gold);
-    stroke-width: 4;
+.hud-frame .hud-frame-solid {
+    fill: var(--gold);
 }
 
-.hud-frame-ticks {
+.hud-frame-trace {
     stroke: var(--gold-dim);
-    stroke-width: 2.5;
+    stroke-width: 1.5;
+}
+
+.hud-frame-nodes {
+    fill: var(--bg);
+    stroke: var(--gold);
+    stroke-width: 1.5;
+}
+
+.module-content {
+    background: radial-gradient(circle, rgba(240, 180, 41, 0.1) 1px, transparent 1.5px) center / 26px 26px round content-box;
+}
+
+.hud-flip-y .module-header {
+    padding-top: 2rem;
+}
+
+.module-content > .link-list {
+    flex: 1;
+}
+
+.module-content > .link-list > li {
+    display: flex;
+    flex: 1;
+}
+
+.module-content .link-node {
+    flex: 1;
 }
 
 .module:hover .hud-frame-outline {
@@ -122,14 +148,8 @@
     .hud-gauge { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
-.hud-hazard {
-    height: 14px;
-    margin: 0 1rem 0.75rem;
-    background:
-        repeating-linear-gradient(115deg, var(--gold) 0 12px, transparent 12px 22px) right / min(38%, 320px) 100% no-repeat,
-        linear-gradient(var(--gold-dim), var(--gold-dim)) left bottom / 100% 1px no-repeat;
-}
-
-@media (min-width: 768px) {
-    .hud-hazard { margin: 0 2rem 1rem; }
+.hud-divider {
+    position: relative;
+    height: 44px;
+    margin: 0 1rem 1rem;
 }
