@@ -1,5 +1,4 @@
 import { el, reducedMotion } from '../dom.js';
-import { Poll } from './poll.js';
 
 const STORAGE_KEY = 'pear-praises';
 const IDLE_TIME = 8000;
@@ -54,7 +53,7 @@ export function Poster(meta) {
         el('img', { src: meta.poster_art, alt: meta.poster_alt }),
         crown,
     ]);
-    const poll = Poll(meta.poster_poll, meta.poster_poll_votes);
+    const poll = meta.poster_poll && el('img', { class: 'poster-poll', src: meta.poster_poll, alt: meta.poster_poll_alt });
     const bubble = el('div', { class: 'poster-bubble' });
     const counter = el('span', { class: 'poster-count' });
     const box = el('div', { class: 'poster-box' }, [bubble, art]);
