@@ -1,6 +1,7 @@
 ---
 title: SYSTEM_INFO.LOG
 label: SYSTEM LOG
+gauges: FUZETEA 62, SPITE 98, HYPERFIXATION 100
 mood_label: CURRENT STATUS
 mood: AAAAAAAAA
 ---

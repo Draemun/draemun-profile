@@ -70,3 +70,54 @@
 .gallery-thumb:focus-visible {
     outline-offset: -5px;
 }
+
+.hud-gauges {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0 0.75rem;
+}
+
+.hud-gauge {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--gold-text);
+}
+
+.hud-gauge dd {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hud-gauge-track {
+    flex: 1;
+    height: 12px;
+    background: var(--gold-dark);
+    -webkit-mask: repeating-linear-gradient(115deg, #000 0 8px, transparent 8px 11px);
+    mask: repeating-linear-gradient(115deg, #000 0 8px, transparent 8px 11px);
+}
+
+.hud-gauge-fill {
+    display: block;
+    width: var(--level);
+    height: 100%;
+    background: var(--gold);
+    animation: hud-fill 1.2s var(--ease) 0.5s backwards;
+}
+
+.hud-gauge-value {
+    width: 2.75rem;
+    text-align: right;
+    color: var(--gold);
+}
+
+@keyframes hud-fill {
+    from { width: 0; }
+}
+
+@media (max-width: 480px) {
+    .hud-gauge { grid-template-columns: 1fr; gap: 0.2rem; }
+}

@@ -1,5 +1,6 @@
 import { el } from '../dom.js';
 import { renderBlocks } from '../render.js';
+import { GaugeBars, parseGauges } from '../hud/gauges.js';
 import { LinkList } from './links.js';
 
 const layouts = {
@@ -15,6 +16,7 @@ function Mood(meta) {
 
 export function Module({ meta, blocks }, { onOpen }) {
     const render = layouts[meta.layout] || renderBlocks;
+    const gauges = parseGauges(meta.gauges);
     return el('section', { class: 'module' }, [
         el('header', { class: 'module-header' }, [
             el('h2', { class: 'module-title', text: meta.title }),
@@ -23,6 +25,7 @@ export function Module({ meta, blocks }, { onOpen }) {
         el('div', { class: 'module-content' }, [
             meta.label && el('div', { class: 'section-divider', text: meta.label }),
             render(blocks),
+            gauges.length > 0 && GaugeBars(gauges),
             meta.mood && Mood(meta),
             meta.button && el('button', {
                 class: 'neural-link',
