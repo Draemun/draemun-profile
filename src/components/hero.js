@@ -28,7 +28,7 @@ export function Hero(meta, statusItems) {
     typewrite(typed, `[ ${meta.tagline} ]`);
     return el('div', { class: 'hero-wrap' }, [
         el('section', { class: 'hero' }, [
-            el('h1', { class: 'glitch-title', 'data-text': meta.name, text: meta.name }),
+            el('h1', { class: 'logo' }, [el('img', { src: meta.logo, alt: meta.name, width: 722, height: 563 })]),
             el('p', { class: 'hero-tagline', 'aria-label': meta.tagline }, [typed]),
         ]),
         attachFrame(el('div', { class: 'hud-divider', 'aria-hidden': 'true' }), { shape: 'divider' }),

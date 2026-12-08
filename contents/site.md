@@ -1,6 +1,7 @@
 ---
 name: DRAEMUN
 system: NEURAL_INTERFACE.SYS
+logo: art/logo.svg
 tagline: HELLO_WORLD!
 modules: about, hyperfixations, art, links
 music_artist: Przybyłowicz · Adamczyk · Leonard-Morgan
