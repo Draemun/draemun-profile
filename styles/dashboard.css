@@ -184,6 +184,42 @@
     padding-bottom: 1.25rem;
 }
 
+.neural-link {
+    --cut: 18px;
+    --edge: var(--gold);
+    min-height: 64px;
+    padding: 0.75rem 1.25rem 0.75rem 4.25rem;
+    border-width: 3px;
+    background-color: rgba(240, 180, 41, 0.12);
+    background-image: linear-gradient(-45deg, var(--edge) calc(var(--cut) * 0.7071 + 3px), transparent 0);
+    font-size: 1.05rem;
+}
+
+.neural-link::before {
+    width: 3rem;
+    background: repeating-linear-gradient(125deg, var(--gold) 0 10px, var(--bg) 10px 20px);
+    border-right: 3px solid var(--gold);
+    transform: none;
+}
+
+.neural-link-prompt {
+    display: none;
+}
+
+.neural-link-arrow {
+    font-size: 1.4rem;
+    color: var(--gold);
+}
+
+.neural-link:hover {
+    background-color: #d91548;
+    color: var(--bg);
+}
+
+.neural-link:hover .neural-link-arrow {
+    color: var(--bg);
+}
+
 .poster {
     position: relative;
     margin: 0 1px;
@@ -377,4 +413,6 @@
     .task-table td,
     .task-name { height: auto; min-height: 2.6rem; }
     .logo { max-width: 11.5rem; }
+    .neural-link { padding: 0.75rem 0.9rem 0.75rem 2.75rem; font-size: 0.875rem; letter-spacing: 0; }
+    .neural-link::before { width: 1.75rem; }
 }
