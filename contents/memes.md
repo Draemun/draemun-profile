@@ -15,3 +15,4 @@
 - ![Cat next to a tower of five apples](art/memes/apples.webp)
 - ![Two cats on rocks, one draped over it like a blanket](art/memes/rocks.webp)
 - ![Cat at a laptop, circled in red. This cat is not coding or wiring. Her ass is not debugging the program](art/memes/not-debugging.webp)
+- ![The pear showing a picture of the pear showing a picture of the pear](art/memes/pearception.png)
