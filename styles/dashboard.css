@@ -209,13 +209,49 @@
     inset: 21.25% 0 13.75% 20%;
 }
 
-.poster-box img {
+.poster-pear {
     position: absolute;
     top: 8%;
     right: 5%;
     height: 86%;
+    aspect-ratio: 533 / 929;
     transform-origin: 50% 100%;
     animation: dance 1.6s ease-in-out infinite;
+}
+
+.poster-pear img {
+    display: block;
+    width: 100%;
+}
+
+.poster-pear .poster-crown {
+    position: absolute;
+    top: -5%;
+    left: 31%;
+    width: 46%;
+    transform: rotate(-9deg);
+}
+
+.poster-pear .poster-crown[hidden] {
+    display: none;
+}
+
+.pear-rain {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.pear-rain img {
+    position: absolute;
+    top: -140px;
+    animation: pear-fall 3s linear both;
+}
+
+@keyframes pear-fall {
+    to { transform: translateY(calc(100vh + 280px)) rotate(var(--spin)); }
 }
 
 .poster-bubble {
@@ -266,9 +302,11 @@
     border-radius: 3cqw;
     background: var(--gold);
     color: #000;
-    font-family: 'Balsamiq Sans', 'Comic Sans MS', sans-serif;
-    font-size: 1.0625rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
     font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
 }
 

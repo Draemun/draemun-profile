@@ -4,6 +4,15 @@ const STORAGE_KEY = 'pear-praises';
 
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
 
+function shuffle(lines) {
+    const result = [...lines];
+    for (let index = result.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [result[index], result[other]] = [result[other], result[index]];
+    }
+    return result;
+}
+
 function loadCount() {
     try {
         return Number(localStorage.getItem(STORAGE_KEY)) || 0;
@@ -20,19 +29,47 @@ function saveCount(count) {
     }
 }
 
+function rainPears(src) {
+    const rain = el('div', { class: 'pear-rain', 'aria-hidden': 'true' }, Array.from({ length: 45 }, () => {
+        const pear = el('img', { src, alt: '' });
+        pear.style.left = `${Math.random() * 100}%`;
+        pear.style.height = `${50 + Math.random() * 80}px`;
+        pear.style.animationDelay = `${Math.random() * 3}s`;
+        pear.style.animationDuration = `${2 + Math.random() * 2}s`;
+        pear.style.setProperty('--spin', `${Math.random() * 720 - 360}deg`);
+        return pear;
+    }));
+    document.body.append(rain);
+    setTimeout(() => rain.remove(), 7200);
+}
+
 export function Poster(meta) {
     const greeting = splitLines(meta.poster_says);
     const thanks = splitLines(meta.poster_thanks);
-    const art = el('img', { src: meta.poster_art, alt: meta.poster_alt });
+    const secret = Number(meta.poster_secret) || Infinity;
+    const crown = el('img', { class: 'poster-crown', src: 'art/crown.svg', alt: '' });
+    const art = el('div', { class: 'poster-pear' }, [
+        el('img', { src: meta.poster_art, alt: meta.poster_alt }),
+        crown,
+    ]);
     const bubble = el('div', { class: 'poster-bubble', 'aria-live': 'polite' });
     const counter = el('span', { class: 'poster-count' });
     const box = el('div', { class: 'poster-box' }, [bubble, art]);
     let count = loadCount();
-    let next = 0;
+    let queue = [];
+    let last;
     let timer;
 
     const say = lines => bubble.replaceChildren(...lines.map(line => el('p', { text: line })));
-    const showCount = () => { counter.textContent = count > 0 ? `x${count}` : ''; };
+    const sayFor = (lines, duration) => {
+        say(lines);
+        clearTimeout(timer);
+        timer = setTimeout(() => say(greeting), duration);
+    };
+    const showCount = () => {
+        counter.textContent = count > 0 ? `x${count}` : '';
+        crown.hidden = count < secret;
+    };
 
     const celebrate = () => {
         if (reducedMotion) return;
@@ -54,11 +91,17 @@ export function Poster(meta) {
         saveCount(count);
         showCount();
         celebrate();
-        if (thanks.length === 0) return;
-        say([thanks[next]]);
-        next = (next + 1) % thanks.length;
-        clearTimeout(timer);
-        timer = setTimeout(() => say(greeting), 6000);
+        if (count % secret === 0) {
+            if (!reducedMotion) rainPears(meta.poster_art);
+            sayFor(splitLines(meta.poster_secret_says.replace('{count}', count)), 10000);
+        } else if (thanks.length > 0) {
+            if (queue.length === 0) {
+                queue = shuffle(thanks);
+                if (queue[queue.length - 1] === last) queue.reverse();
+            }
+            last = queue.pop();
+            sayFor([last], 6000);
+        }
     };
 
     say(greeting);
