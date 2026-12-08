@@ -23,6 +23,16 @@
     transition: stroke 0.3s ease;
 }
 
+.hud-frame-accent {
+    stroke: var(--gold);
+    stroke-width: 4;
+}
+
+.hud-frame-ticks {
+    stroke: var(--gold-dim);
+    stroke-width: 2.5;
+}
+
 .hud-frame .hud-frame-solid {
     fill: var(--gold);
 }
