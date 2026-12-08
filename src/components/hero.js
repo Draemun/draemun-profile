@@ -1,5 +1,4 @@
 import { el, reducedMotion } from '../dom.js';
-import { attachFrame } from '../hud/frame.js';
 import { inline } from '../markdown.js';
 
 function typewrite(node, text) {
@@ -15,7 +14,7 @@ function typewrite(node, text) {
     setTimeout(step, 500);
 }
 
-function StatusBar(items) {
+export function StatusBar(items) {
     return el('div', { class: 'status-bar' }, items.map(item =>
         el('div', { class: 'status-item' }, [
             el('span', { class: 'status-dot', 'aria-hidden': 'true' }),
@@ -23,15 +22,11 @@ function StatusBar(items) {
         ])));
 }
 
-export function Hero(meta, statusItems) {
+export function Hero(meta) {
     const typed = el('span', { class: 'hero-typed', 'aria-hidden': 'true' });
     typewrite(typed, `[ ${meta.tagline} ]`);
-    return el('div', { class: 'hero-wrap' }, [
-        el('section', { class: 'hero' }, [
-            el('h1', { class: 'logo' }, [el('img', { src: meta.logo, alt: meta.name, width: 722, height: 563 })]),
-            el('p', { class: 'hero-tagline', 'aria-label': meta.tagline }, [typed]),
-        ]),
-        attachFrame(el('div', { class: 'hud-divider', 'aria-hidden': 'true' }), { shape: 'divider' }),
-        statusItems.length > 0 && StatusBar(statusItems),
+    return el('section', { class: 'hero' }, [
+        el('h1', { class: 'logo' }, [el('img', { src: meta.logo, alt: meta.name, width: 722, height: 563 })]),
+        el('p', { class: 'hero-tagline', 'aria-label': meta.tagline }, [typed]),
     ]);
 }

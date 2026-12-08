@@ -16,10 +16,10 @@ function Mood(meta) {
     ]);
 }
 
-export function Module({ meta, blocks }, { onOpen }) {
+export function Module({ name, meta, blocks }, { onOpen }) {
     const render = layouts[meta.layout] || renderBlocks;
     const gauges = parseGauges(meta.gauges);
-    return el('section', { class: 'module' }, [
+    return el('section', { class: `module module-${name}` }, [
         el('header', { class: 'module-header' }, [
             el('h2', { class: 'module-title', text: meta.title }),
             el('span', { class: 'module-status', 'aria-hidden': 'true', text: '[ACTIVE]' }),

@@ -56,15 +56,6 @@ body::before {
     z-index: 1000;
 }
 
-body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-    pointer-events: none;
-    z-index: 999;
-}
-
 ::selection {
     background: var(--gold);
     color: var(--bg);

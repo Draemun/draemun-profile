@@ -1,6 +1,5 @@
 ---
 title: ART_PROTOCOLS.DLL
-label: ART INFO
 button: ACCESS COMMISSION_DATA
 opens: commissions
 ---

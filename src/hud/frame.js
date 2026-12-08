@@ -77,23 +77,19 @@ function modalShape(w, h) {
     };
 }
 
-function dividerShape(w) {
-    const mid = w / 2;
-    const reach = Math.min(mid - 8, 470);
-    const inner = Math.max(114, reach - 60);
-    const at = points => points.map(([x, y]) => [mid + x, y]);
-    const both = points => at([...points, ...points.map(([x, y]) => [-x, y]).reverse()]);
-    const block = reach > 300 ? stripes(mid - 250, mid - 125, 4, 15) : [];
+function screenShape(w, h) {
+    const { outline, accents } = modalShape(w, h);
+    const trace = [[-9, h * 0.35], [-9, h - 6], [6, h + 9], [w * 0.5, h + 9]];
     return {
-        solids: [at([[-20, 17], [20, 17], [30, 27], [-30, 27]]), ...block, ...block.map(points => mirror(points, w))],
-        traces: [
-            both([[-reach, 10], [-reach + 26, 36], [-66, 36], [-38, 8]]),
-            both([[-inner, 22], [-110, 22], [-96, 8], [-78, 8], [-50, 36]]),
-        ],
+        outline,
+        accents,
+        solids: stripes(Math.max(w - 210, 225), w - 8, 16, 28),
+        ticks: ticks(w + 4, 70, 9),
+        traces: [trace],
     };
 }
 
-const shapes = { panel: panelShape, main: mainShape, modal: modalShape, divider: dividerShape };
+const shapes = { panel: panelShape, main: mainShape, modal: modalShape, screen: screenShape };
 
 export function attachFrame(host, { shape = 'panel', flipX = false, flipY = false } = {}) {
     const outline = svg('path', { class: 'hud-frame-outline' });

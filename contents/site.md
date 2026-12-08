@@ -3,7 +3,9 @@ name: DRAEMUN
 system: NEURAL_INTERFACE.SYS
 logo: art/logo.svg
 tagline: HELLO_WORLD!
-modules: about, hyperfixations, art, links
+left: about
+center: art
+right: hyperfixations, links
 music_artist: Przybyłowicz · Adamczyk · Leonard-Morgan
 music_title: The Rebel Path (Cello Version)
 music_url: https://youtu.be/AGsjA1pXajk

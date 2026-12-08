@@ -1,6 +1,5 @@
 ---
 title: NEURAL_LINKS.NET
-label: LINKS
 layout: links
 ---
 - [TOYHOUSE](https://toyhou.se/Draemun) Character Database {fa-solid fa-house-chimney}

@@ -1,6 +1,5 @@
 ---
 title: CURRENT_HYPERFIXATIONS.EXE
-label: ACTIVE PROCESSES
 layout: tasks
 ---
 - Terraria {14}

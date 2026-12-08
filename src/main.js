@@ -3,7 +3,7 @@ import { el, reducedMotion } from './dom.js';
 import { ContentDialog } from './components/content-dialog.js';
 import { MusicBar, PageFooter } from './components/footer.js';
 import { TerminalHeader } from './components/header.js';
-import { Hero } from './components/hero.js';
+import { Hero, StatusBar } from './components/hero.js';
 import { Lightbox } from './components/lightbox.js';
 import { Module } from './components/module.js';
 import { startGlitches } from './effects/glitch.js';
@@ -30,7 +30,9 @@ async function boot() {
 
     try {
         const site = await loadContent('site');
-        const modules = await Promise.all(splitList(site.meta.modules).map(loadContent));
+        const columns = await Promise.all(['left', 'center', 'right'].map(async side =>
+            ({ side, modules: await Promise.all(splitList(site.meta[side]).map(loadContent)) })));
+        const modules = columns.flatMap(column => column.modules);
         const dialogNames = [...new Set(modules.map(module => module.meta.opens).filter(Boolean))];
         const dialogContents = await Promise.all(dialogNames.map(loadContent));
 
@@ -39,9 +41,15 @@ async function boot() {
 
         app.replaceChildren(
             TerminalHeader(site.meta),
-            Hero(site.meta, listItems(site.blocks)),
-            el('div', { class: 'module-grid' }, modules.map((module, index) =>
-                attachFrame(Module(module, { onOpen }), { flipX: index % 2 === 1, flipY: index % 4 > 1 }))),
+            StatusBar(listItems(site.blocks)),
+            el('div', { class: 'dashboard' }, columns.map(({ side, modules: entries }) =>
+                el('div', { class: `column column-${side}` }, [
+                    side === 'left' && Hero(site.meta),
+                    ...entries.map(module => attachFrame(Module(module, { onOpen }), {
+                        shape: side === 'center' ? 'screen' : 'panel',
+                        flipX: side === 'right',
+                    })),
+                ]))),
             MusicBar(site.meta),
             PageFooter(site.meta),
         );
