@@ -185,39 +185,33 @@
 }
 
 .neural-link {
-    --cut: 18px;
-    --edge: var(--gold);
-    min-height: 64px;
-    padding: 0.75rem 1.25rem 0.75rem 4.25rem;
-    border-width: 3px;
-    background-color: rgba(240, 180, 41, 0.12);
-    background-image: linear-gradient(-45deg, var(--edge) calc(var(--cut) * 0.7071 + 3px), transparent 0);
-    font-size: 1.05rem;
+    --edge: #ff3d6e;
+    padding-block: 0.95rem;
+    border-width: 2px;
+    background-color: rgba(217, 21, 72, 0.16);
+    background-image: linear-gradient(-45deg, var(--edge) calc(var(--cut) * 0.7071 + 2px), transparent 0);
+    color: var(--edge);
+    font-size: 0.9rem;
 }
 
 .neural-link::before {
-    width: 3rem;
-    background: repeating-linear-gradient(125deg, var(--gold) 0 10px, var(--bg) 10px 20px);
-    border-right: 3px solid var(--gold);
-    transform: none;
+    background: var(--edge);
 }
 
-.neural-link-prompt {
-    display: none;
-}
-
+.neural-link-prompt,
 .neural-link-arrow {
-    font-size: 1.4rem;
-    color: var(--gold);
+    color: inherit;
 }
 
 .neural-link:hover {
+    --edge: #ff3d6e;
     background-color: #d91548;
-    color: var(--bg);
+    color: #fff;
 }
 
+.neural-link:hover .neural-link-prompt,
 .neural-link:hover .neural-link-arrow {
-    color: var(--bg);
+    color: inherit;
 }
 
 .poster {
@@ -414,6 +408,4 @@
     .task-table td,
     .task-name { height: auto; min-height: 2.6rem; }
     .logo { max-width: 11.5rem; }
-    .neural-link { padding: 0.75rem 0.9rem 0.75rem 2.75rem; font-size: 0.875rem; letter-spacing: 0; }
-    .neural-link::before { width: 1.75rem; }
 }
