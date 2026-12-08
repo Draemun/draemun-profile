@@ -121,3 +121,72 @@
 @media (max-width: 480px) {
     .hud-gauge { grid-template-columns: 1fr; gap: 0.2rem; }
 }
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+}
+
+.hero-main {
+    flex: 1 0 100%;
+}
+
+.hud-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 120px;
+}
+
+.hud-widget-label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: var(--gold-text);
+}
+
+.hud-dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.hud-dial > * {
+    grid-area: 1 / 1;
+}
+
+.hud-dial svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.hud-dial-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.hud-ring-on { stroke: var(--gold); stroke-width: 8; }
+.hud-ring-off { stroke: var(--gold-dark); stroke-width: 8; }
+.hud-thin { stroke: var(--gold-dim); stroke-width: 1; }
+.hud-thick { stroke: var(--gold); stroke-width: 3; }
+.hud-bracket { stroke: var(--gold); stroke-width: 1.5; }
+.hud-scale { stroke: var(--gold-dim); stroke-width: 5; stroke-dasharray: 1 5; }
+.hud-lock { fill: var(--blood-red); animation: blink 1.4s infinite; }
+.hud-spin { animation: spin 40s linear infinite; }
+.hud-spin-reverse { animation-duration: 24s; animation-direction: reverse; }
+
+@media (min-width: 1180px) {
+    .hero { flex-wrap: nowrap; gap: 1.5rem; }
+    .hero-main { flex: 1 1 auto; order: 1; }
+    .hud-widget { flex-shrink: 0; width: 140px; }
+    .hud-widget:last-child { order: 2; }
+    .glitch-title { font-size: 6.75rem; }
+}
