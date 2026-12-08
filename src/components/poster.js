@@ -1,6 +1,8 @@
 import { el, reducedMotion } from '../dom.js';
+import { Poll } from './poll.js';
 
 const STORAGE_KEY = 'pear-praises';
+const IDLE_TIME = 8000;
 
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
 
@@ -52,7 +54,8 @@ export function Poster(meta) {
         el('img', { src: meta.poster_art, alt: meta.poster_alt }),
         crown,
     ]);
-    const bubble = el('div', { class: 'poster-bubble', 'aria-live': 'polite' });
+    const poll = Poll(meta.poster_poll, meta.poster_poll_votes);
+    const bubble = el('div', { class: 'poster-bubble' });
     const counter = el('span', { class: 'poster-count' });
     const box = el('div', { class: 'poster-box' }, [bubble, art]);
     let count = loadCount();
@@ -60,11 +63,25 @@ export function Poster(meta) {
     let last;
     let timer;
 
-    const say = lines => bubble.replaceChildren(...lines.map(line => el('p', { text: line })));
+    const say = lines => {
+        bubble.classList.remove('has-poll');
+        bubble.replaceChildren(...lines.map(line => el('p', { text: line })));
+    };
+    const showPoll = () => {
+        bubble.classList.add('has-poll');
+        bubble.replaceChildren(poll);
+        timer = setTimeout(greet, IDLE_TIME);
+    };
+    const greet = () => {
+        bubble.removeAttribute('aria-live');
+        say(greeting);
+        if (poll) timer = setTimeout(showPoll, IDLE_TIME);
+    };
     const sayFor = (lines, duration) => {
-        say(lines);
         clearTimeout(timer);
-        timer = setTimeout(() => say(greeting), duration);
+        bubble.setAttribute('aria-live', 'polite');
+        say(lines);
+        timer = setTimeout(greet, duration);
     };
     const showCount = () => {
         counter.textContent = count > 0 ? `x${count}` : '';
@@ -104,7 +121,7 @@ export function Poster(meta) {
         }
     };
 
-    say(greeting);
+    greet();
     showCount();
 
     return el('div', { class: 'poster' }, [

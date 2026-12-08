@@ -1,0 +1,76 @@
+.poster-bubble.has-poll {
+    padding: 1.2cqw;
+}
+
+.poll {
+    padding: 1.7cqw 2cqw;
+    border-radius: 1.8cqw;
+    background: #29282d;
+    color: #f2f2f3;
+    font-family: 'gg sans', 'Noto Sans', 'Segoe UI', sans-serif;
+    font-size: clamp(0.625rem, 2.3cqw, 1rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.poll-question {
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.poll-options {
+    display: grid;
+    gap: 0.4em;
+    margin: 0.4em 0;
+    list-style: none;
+}
+
+.poll-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3em;
+    padding: 0.3em 0.6em;
+    border: 1px solid transparent;
+    border-radius: 0.6em;
+    background: linear-gradient(90deg, #434247 var(--share), #323233 0);
+}
+
+.poll-option.is-winner {
+    border-color: #23a55a;
+    background: linear-gradient(90deg, #2f4a3c var(--share), #323233 0);
+}
+
+.poll-label {
+    display: grid;
+    white-space: nowrap;
+}
+
+.poll-name {
+    font-weight: 600;
+}
+
+.poll-check {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: 50%;
+    background: #23a55a;
+    color: #fff;
+}
+
+.poster-bubble .poll-footer {
+    margin: 0;
+    font-size: 0.9em;
+    color: #a9a8ad;
+}
+
+@container (max-width: 300px) {
+    .poll-check {
+        width: 1.4em;
+        height: 1.4em;
+        font-size: 0.8em;
+    }
+}
