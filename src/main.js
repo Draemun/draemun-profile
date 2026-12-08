@@ -8,6 +8,7 @@ import { Lightbox } from './components/lightbox.js';
 import { Module } from './components/module.js';
 import { startGlitches } from './effects/glitch.js';
 import { startMatrix } from './effects/matrix.js';
+import { fitToScreen } from './fit.js';
 import { attachFrame } from './hud/frame.js';
 
 const splitList = value => (value || '').split(',').map(part => part.trim()).filter(Boolean);
@@ -55,6 +56,7 @@ async function boot() {
         );
         attachFrame(app, { shape: 'main' });
         app.classList.add('is-ready');
+        fitToScreen(app.parentElement);
         document.body.append(...Object.values(dialogs), Lightbox());
         document.title = site.meta.name || document.title;
     } catch (error) {

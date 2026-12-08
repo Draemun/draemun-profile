@@ -1,0 +1,117 @@
+@media (min-width: 1000px) {
+    body {
+        display: grid;
+        align-content: center;
+    }
+
+    .container {
+        width: 100%;
+    }
+}
+
+.is-compact.container {
+    max-width: 1800px;
+    padding: 0.8rem 1.4rem 0.9rem;
+}
+
+.is-compact .header-terminal,
+.is-compact .music-label,
+.is-compact .page-footer {
+    font-size: 13px;
+}
+
+.is-compact .header-clock,
+.is-compact .header-battery,
+.is-compact .music-bar {
+    font-size: 15px;
+}
+
+.is-compact .status-bar {
+    padding-block: 0.25rem;
+    font-size: 1rem;
+}
+
+.is-compact .dashboard {
+    padding: 0.9rem 1.75rem 1.1rem;
+}
+
+.is-compact .column {
+    gap: 0.9rem;
+}
+
+.is-compact .logo {
+    max-width: 13rem;
+}
+
+.is-compact .module-header {
+    padding-block: 0.5rem;
+}
+
+.is-compact .module-title {
+    font-size: 0.95rem;
+}
+
+.is-compact .module-content {
+    padding: 0.6rem 1.25rem 1.6rem;
+}
+
+.is-compact .module-art .module-content {
+    padding-bottom: 0.9rem;
+}
+
+.is-compact .data-line {
+    padding-block: 0.2rem;
+    font-size: 1.0625rem;
+}
+
+.is-compact .hud-gauge {
+    font-size: 0.95rem;
+}
+
+.is-compact .task-table {
+    font-size: 1rem;
+}
+
+.is-compact .task-table th {
+    height: 3rem;
+    font-size: 0.95rem;
+}
+
+.is-compact .task-table td {
+    height: 1.85rem;
+}
+
+.is-compact .task-name {
+    min-height: 1.85rem;
+}
+
+.is-compact .link-list {
+    gap: 0.35rem;
+}
+
+.is-compact .link-node {
+    padding-block: 0.1rem;
+}
+
+.is-compact .link-desc {
+    font-size: 0.9rem;
+}
+
+@media (min-aspect-ratio: 8 / 5) {
+    .is-compact .poster-stage {
+        aspect-ratio: 1000 / 600;
+        overflow: hidden;
+    }
+
+    .is-compact .poster-stage > img {
+        margin-top: -12%;
+    }
+
+    .is-compact .poster-box {
+        inset: 8.33% 0 5% 20%;
+    }
+
+    .is-compact .poster-button {
+        bottom: 9%;
+    }
+}
