@@ -37,7 +37,9 @@ function Battery() {
 
     navigator.getBattery?.().then(battery => {
         const update = () => {
+            const isPlaceholder = battery.level === 1 && battery.charging;
             const percent = Math.round(battery.level * 100);
+            node.hidden = isPlaceholder;
             fill.style.width = `${percent}%`;
             label.textContent = `${percent}%`;
             bolt.hidden = !battery.charging;
@@ -47,7 +49,6 @@ function Battery() {
         update();
         battery.addEventListener('levelchange', update);
         battery.addEventListener('chargingchange', update);
-        node.hidden = false;
     }).catch(() => {});
 
     return node;
