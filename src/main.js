@@ -8,6 +8,7 @@ import { Lightbox } from './components/lightbox.js';
 import { Module } from './components/module.js';
 import { startGlitches } from './effects/glitch.js';
 import { startMatrix } from './effects/matrix.js';
+import { attachFrame } from './hud/frame.js';
 
 const splitList = value => (value || '').split(',').map(part => part.trim()).filter(Boolean);
 
@@ -37,16 +38,14 @@ async function boot() {
         const onOpen = name => dialogs[name]?.showModal();
 
         app.replaceChildren(
-            el('span', { class: 'corner corner-tl', 'aria-hidden': 'true' }),
-            el('span', { class: 'corner corner-tr', 'aria-hidden': 'true' }),
-            el('span', { class: 'corner corner-bl', 'aria-hidden': 'true' }),
-            el('span', { class: 'corner corner-br', 'aria-hidden': 'true' }),
             TerminalHeader(site.meta),
             Hero(site.meta, listItems(site.blocks)),
-            el('div', { class: 'module-grid' }, modules.map(module => Module(module, { onOpen }))),
+            el('div', { class: 'module-grid' }, modules.map((module, index) =>
+                attachFrame(Module(module, { onOpen }), { flipX: index % 2 === 1, flipY: index % 4 > 1 }))),
             MusicBar(site.meta),
             PageFooter(site.meta),
         );
+        attachFrame(app, { shape: 'main' });
         app.classList.add('is-ready');
         document.body.append(...Object.values(dialogs), Lightbox());
         document.title = site.meta.name || document.title;

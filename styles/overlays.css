@@ -10,6 +10,7 @@ dialog {
 .modal {
     width: min(1100px, 94vw);
     margin: auto;
+    overflow: visible;
 }
 
 .modal::backdrop {
@@ -27,8 +28,7 @@ dialog {
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg);
-    border: 2px solid var(--gold-dim);
-    box-shadow: none;
+    clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
 }
 
 .modal-header {
@@ -39,7 +39,7 @@ dialog {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 1rem 0.75rem 1.75rem;
     background: rgba(12, 8, 0, 0.94);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--gold-dim);
@@ -191,7 +191,7 @@ dialog {
 }
 
 @media (min-width: 768px) {
-    .modal-header { padding: 0.9rem 1.5rem; }
+    .modal-header { padding: 0.9rem 1.5rem 0.9rem 2rem; }
     .modal-body { padding: 2rem 1.5rem; }
     .system-footer { margin: 1rem 1.5rem 0; }
     .zoom[open] { padding: 4.5rem 2rem 2rem; }

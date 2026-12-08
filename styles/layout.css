@@ -1,31 +1,14 @@
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1rem 0.75rem 3rem;
+    padding: 1rem 0.9rem 3rem;
     position: relative;
     z-index: 10;
 }
 
 .terminal-border {
     position: relative;
-    background: var(--bg-panel);
-    border: 1px solid var(--gold-dim);
-    box-shadow: 0 0 6px rgba(240, 180, 41, 0.15);
-    backdrop-filter: blur(2px);
 }
-
-.corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 0 solid var(--gold);
-    z-index: 1;
-}
-
-.corner-tl { top: -2px; left: -2px; border-top-width: 2px; border-left-width: 2px; }
-.corner-tr { top: -2px; right: -2px; border-top-width: 2px; border-right-width: 2px; }
-.corner-bl { bottom: -2px; left: -2px; border-bottom-width: 2px; border-left-width: 2px; }
-.corner-br { bottom: -2px; right: -2px; border-bottom-width: 2px; border-right-width: 2px; }
 
 .is-ready > .hero-wrap,
 .is-ready > .module-grid > .module,
@@ -78,9 +61,8 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1.75rem 0.5rem;
     border-bottom: 1px solid var(--gold-dim);
-    background: var(--gold-wash);
     font-family: var(--font-display);
     font-size: 9px;
     letter-spacing: 2px;
@@ -299,7 +281,7 @@
 .page-footer {
     display: flex;
     justify-content: space-between;
-    padding: 0.4rem 1rem;
+    padding: 0.5rem 1.75rem 0.75rem;
     border-top: 1px solid var(--gold-dark);
     font-size: 9px;
     letter-spacing: 1px;
@@ -309,7 +291,6 @@
 
 @media (min-width: 768px) {
     .container { padding: 2rem 2rem 4rem; }
-    .header-terminal { padding: 0.5rem 1.25rem; }
     .hero { padding: 3.5rem 2rem 3rem; }
     .status-bar {
         flex-direction: row;
@@ -322,7 +303,6 @@
         padding: 2rem;
     }
     .music-bar { padding: 0.75rem 1.25rem; }
-    .page-footer { padding: 0.4rem 1.25rem; }
 }
 
 @media (max-width: 480px) {

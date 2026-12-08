@@ -1,4 +1,5 @@
 import { el } from '../dom.js';
+import { attachFrame } from '../hud/frame.js';
 import { renderBlocks } from '../render.js';
 
 export function ContentDialog({ meta, blocks }) {
@@ -17,5 +18,5 @@ export function ContentDialog({ meta, blocks }) {
     dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();
     });
-    return dialog;
+    return attachFrame(dialog, { shape: 'modal' });
 }

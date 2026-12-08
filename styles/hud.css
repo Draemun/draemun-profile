@@ -1,0 +1,72 @@
+.hud-framed {
+    isolation: isolate;
+}
+
+.hud-frame {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.hud-frame path {
+    fill: none;
+}
+
+.hud-frame .hud-frame-outline {
+    fill: var(--bg-panel);
+    stroke: var(--gold-dim);
+    stroke-width: 1;
+    transition: stroke 0.3s ease;
+}
+
+.hud-frame-accent {
+    stroke: var(--gold);
+    stroke-width: 4;
+}
+
+.hud-frame-ticks {
+    stroke: var(--gold-dim);
+    stroke-width: 2.5;
+}
+
+.module:hover .hud-frame-outline {
+    stroke: var(--gold);
+}
+
+.hud-frame-modal {
+    z-index: 3;
+}
+
+.hud-frame-modal .hud-frame-outline {
+    fill: none;
+}
+
+.link-node,
+.neural-link,
+.card,
+.gallery-item {
+    --cut: 14px;
+    --edge: var(--gold-dim);
+    border-color: var(--edge);
+    background-image: linear-gradient(-45deg, var(--edge) calc(var(--cut) * 0.7071 + 1px), transparent 0);
+    background-origin: border-box;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.link-node:hover,
+.neural-link:hover,
+.card:hover,
+.gallery-item:hover,
+.gallery-item:focus-within {
+    --edge: var(--gold);
+}
+
+.link-node:focus-visible,
+.neural-link:focus-visible,
+.gallery-thumb:focus-visible {
+    outline-offset: -5px;
+}
