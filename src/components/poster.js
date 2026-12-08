@@ -1,7 +1,7 @@
 import { el, reducedMotion } from '../dom.js';
 
 const STORAGE_KEY = 'pear-praises';
-const IDLE_TIME = 8000;
+const POLL_WITHIN = 5;
 
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
 
@@ -63,18 +63,12 @@ export function Poster(meta) {
     let timer;
 
     const say = lines => {
-        bubble.classList.remove('has-poll');
-        bubble.replaceChildren(...lines.map(line => el('p', { text: line })));
-    };
-    const showPoll = () => {
-        bubble.classList.add('has-poll');
-        bubble.replaceChildren(poll);
-        timer = setTimeout(greet, IDLE_TIME);
+        bubble.classList.toggle('has-poll', lines.includes(poll));
+        bubble.replaceChildren(...lines.map(line => line === poll ? poll : el('p', { text: line })));
     };
     const greet = () => {
         bubble.removeAttribute('aria-live');
         say(greeting);
-        if (poll) timer = setTimeout(showPoll, IDLE_TIME);
     };
     const sayFor = (lines, duration) => {
         clearTimeout(timer);
@@ -114,6 +108,7 @@ export function Poster(meta) {
             if (queue.length === 0) {
                 queue = shuffle(thanks);
                 if (queue[queue.length - 1] === last) queue.reverse();
+                if (poll) queue.splice(Math.max(0, queue.length - Math.floor(Math.random() * POLL_WITHIN)), 0, poll);
             }
             last = queue.pop();
             sayFor([last], 6000);
