@@ -37,7 +37,7 @@ footer: I:S::K:F
 ### CALLIGRAPHY STYLE
 - Full body: €40
 
-Works best as a full body and with no humans. I can attempt lower tiers on request, but results may vary. No complex backgrounds.
+Calligraphy style works best as a full body and with no humans. I can attempt lower tiers on request, but results may vary. No complex backgrounds.
 
 ## ART EXAMPLES
 
