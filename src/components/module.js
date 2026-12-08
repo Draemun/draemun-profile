@@ -2,9 +2,11 @@ import { el } from '../dom.js';
 import { renderBlocks } from '../render.js';
 import { GaugeBars, parseGauges } from '../hud/gauges.js';
 import { LinkList } from './links.js';
+import { TaskManager } from './tasks.js';
 
 const layouts = {
     links: LinkList,
+    tasks: TaskManager,
 };
 
 function Mood(meta) {
