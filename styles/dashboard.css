@@ -184,6 +184,78 @@
     padding-bottom: 1.25rem;
 }
 
+.poster {
+    position: relative;
+    margin: 0 1px;
+    border-bottom: 1px solid var(--gold-dim);
+}
+
+.poster > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.poster {
+    container-type: inline-size;
+}
+
+.poster-box {
+    position: absolute;
+    inset: 21.25% 0 13.75% 20%;
+}
+
+.poster-box img {
+    position: absolute;
+    top: 8%;
+    right: 5%;
+    height: 86%;
+    transform-origin: 50% 100%;
+    animation: dance 1.6s ease-in-out infinite;
+}
+
+.poster-bubble {
+    position: absolute;
+    top: 9%;
+    left: 3%;
+    width: 55%;
+    padding: 2.2cqw 1cqw 2.2cqw 2.4cqw;
+    border: max(2px, 0.7cqw) solid #000;
+    border-radius: 3cqw;
+    background: #fff;
+    color: #000;
+    font-family: 'Balsamiq Sans', 'Comic Sans MS', sans-serif;
+    font-size: clamp(0.75rem, 3.6cqw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.poster-bubble p + p {
+    margin-top: 0.5em;
+}
+
+.poster-bubble::after {
+    content: '';
+    position: absolute;
+    top: 22%;
+    right: calc(-2cqw - max(1px, 0.35cqw));
+    width: 4cqw;
+    height: 4cqw;
+    border: solid #000;
+    border-width: max(2px, 0.7cqw) max(2px, 0.7cqw) 0 0;
+    background: linear-gradient(45deg, transparent 42%, #fff 42%);
+    transform: rotate(45deg);
+}
+
+@keyframes dance {
+    0%, 50%, 100% { transform: none; }
+    12% { transform: translateY(-5%) rotate(-9deg); }
+    25% { transform: rotate(-5deg) scale(1.05, 0.94); }
+    62% { transform: translateY(-5%) rotate(9deg); }
+    75% { transform: rotate(5deg) scale(1.05, 0.94); }
+}
+
 @media (max-width: 1100px) {
     .dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .column-right {

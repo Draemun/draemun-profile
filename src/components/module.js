@@ -16,6 +16,17 @@ function Mood(meta) {
     ]);
 }
 
+function Poster(meta) {
+    return el('div', { class: 'poster' }, [
+        el('img', { src: meta.poster, alt: '', width: 1000, height: 800 }),
+        el('div', { class: 'poster-box' }, [
+            meta.poster_says && el('div', { class: 'poster-bubble' },
+                meta.poster_says.split(' / ').map(line => el('p', { text: line }))),
+            el('img', { src: meta.poster_art, alt: meta.poster_alt }),
+        ]),
+    ]);
+}
+
 export function Module({ name, meta, blocks }, { onOpen }) {
     const render = layouts[meta.layout] || renderBlocks;
     const gauges = parseGauges(meta.gauges);
@@ -24,6 +35,7 @@ export function Module({ name, meta, blocks }, { onOpen }) {
             el('h2', { class: 'module-title', text: meta.title }),
             el('span', { class: 'module-status', 'aria-hidden': 'true', text: '[ACTIVE]' }),
         ]),
+        meta.poster && Poster(meta),
         el('div', { class: 'module-content' }, [
             meta.label && el('div', { class: 'section-divider', text: meta.label }),
             render(blocks),
