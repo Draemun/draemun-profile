@@ -7,19 +7,21 @@ const RESTART_MS = 2600;
 
 const jitter = range => (Math.random() - 0.5) * 2 * range;
 
-function createTask(item, onSelect) {
+function createTask(item, index, onSelect) {
     const base = Math.min(100, parseFloat(item.attrs) || 10);
     const name = el('button', { class: 'task-name', type: 'button', 'aria-pressed': 'false', html: inline(item.text) });
     const status = el('td', { class: 'task-status' });
     const load = el('td', { class: 'task-number' });
-    const memory = el('td', { class: 'task-number', text: '0 MB' });
+    const memory = el('td', { class: 'task-number' });
     const row = el('tr', { class: 'task-row' }, [el('td', {}, [name]), status, load, memory]);
     const task = { label: name.textContent, row, name, base, load: base, alive: true };
 
     task.draw = () => {
         status.textContent = task.alive ? 'Running' : 'Ended';
         load.textContent = `${task.load.toFixed(1)}%`;
+        memory.textContent = `${Math.round(task.load * 41 + (task.alive ? 120 + index * 17 : 0))} MB`;
         load.style.setProperty('--heat', task.load / 100);
+        memory.style.setProperty('--heat', task.load / 160);
         row.classList.toggle('is-ended', !task.alive);
     };
     row.addEventListener('click', () => onSelect(task));
@@ -41,7 +43,7 @@ export function TaskManager(blocks) {
         endButton.disabled = !selected?.alive;
     };
 
-    const tasks = listItems(blocks).map(item => createTask(item, select));
+    const tasks = listItems(blocks).map((item, index) => createTask(item, index, select));
 
     const draw = () => {
         tasks.forEach(task => task.draw());
