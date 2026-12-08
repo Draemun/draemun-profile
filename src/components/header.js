@@ -47,8 +47,7 @@ function Battery() {
             node.setAttribute('title', battery.charging ? 'Battery charging' : 'Battery');
         };
         update();
-        battery.addEventListener('levelchange', update);
-        battery.addEventListener('chargingchange', update);
+        setInterval(update, 1000);
     }).catch(() => {});
 
     return node;
