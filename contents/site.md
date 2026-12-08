@@ -2,8 +2,6 @@
 name: DRAEMUN
 system: NEURAL_INTERFACE.SYS
 tagline: CHAOS_PROTOCOL INITIATED
-gauge: CHAOS 99
-target: SILLY_LIL_GUYS
 modules: about, hyperfixations, art, links
 music_artist: Przybyłowicz · Adamczyk · Leonard-Morgan
 music_title: The Rebel Path (Cello Version)
