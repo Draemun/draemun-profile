@@ -37,6 +37,7 @@ export function Hero(meta, statusItems) {
             gauge && RingGauge(gauge),
             meta.target && Reticle(meta.target),
         ]),
+        el('div', { class: 'hud-hazard', 'aria-hidden': 'true' }),
         statusItems.length > 0 && StatusBar(statusItems),
     ]);
 }

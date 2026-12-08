@@ -235,3 +235,15 @@
 @keyframes hud-scroll {
     to { transform: translateX(-50%); }
 }
+
+.hud-hazard {
+    height: 14px;
+    margin: 0 1rem 0.75rem;
+    background:
+        repeating-linear-gradient(115deg, var(--gold) 0 12px, transparent 12px 22px) right / min(38%, 320px) 100% no-repeat,
+        linear-gradient(var(--gold-dim), var(--gold-dim)) left bottom / 100% 1px no-repeat;
+}
+
+@media (min-width: 768px) {
+    .hud-hazard { margin: 0 2rem 1rem; }
+}
