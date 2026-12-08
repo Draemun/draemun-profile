@@ -1,0 +1,144 @@
+.deal-body {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+.deal .modal-header {
+    background: var(--bg);
+    color: var(--gold);
+    border-bottom: none;
+}
+
+.deal .modal-header::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: repeating-linear-gradient(125deg, var(--gold) 0 12px, var(--bg) 12px 24px);
+    border-bottom: 2px solid var(--bg);
+}
+
+.deal-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+    padding: calc(14px + 2rem) 2rem 2.5rem;
+}
+
+.deal-intro {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+}
+
+.deal-intro strong,
+.prices caption {
+    font-family: var(--font-display);
+    font-weight: 900;
+}
+
+.deal-intro strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.deal-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.5rem 1.5rem;
+    background: var(--bg);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.deal-button:hover {
+    background: #a8002a;
+    color: #fff;
+}
+
+.deal-button:focus-visible {
+    outline-offset: -5px;
+}
+
+.prices {
+    position: relative;
+    grid-column: span 8;
+    padding: 1.1rem 1.75rem 2.25rem;
+    color: #f3e3bd;
+}
+
+.prices .hud-frame .hud-frame-outline { fill: var(--bg); stroke: var(--bg); }
+.prices .hud-frame-accent { stroke: var(--blood-red); stroke-width: 6; }
+.prices .hud-frame-ticks { stroke: var(--bg); }
+.prices .hud-frame .hud-frame-solid { fill: var(--bg); }
+
+.prices table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prices caption {
+    text-align: left;
+    color: var(--gold);
+}
+
+.prices th,
+.prices td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid #5a4208;
+    text-align: right;
+}
+
+.prices thead th {
+    font-weight: 400;
+    vertical-align: bottom;
+}
+
+.prices tbody th {
+    padding-left: 0;
+    text-align: left;
+}
+
+.prices tbody td {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.prices .deal-note {
+    margin-top: 0.8rem;
+}
+
+@media (max-width: 860px) {
+    .deal-body { grid-template-columns: minmax(0, 1fr); padding-inline: 1.1rem; }
+    .deal-intro,
+    .prices { grid-column: auto; }
+    .prices { padding-inline: 1.1rem; }
+}
+
+@media (max-width: 600px) {
+    .prices th,
+    .prices td { padding: 0.55rem 0.2rem; font-size: 0.8rem; }
+    .prices tbody td { font-size: 1.05rem; }
+    .deal .modal-title { font-size: 0.68rem; letter-spacing: 0; }
+    .deal .close-btn { padding-inline: 0.8rem; }
+}
+
+@media (min-width: 480px) {
+    .deal .modal-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+    .deal .md-section { grid-column: 1 / -1; }
+    .deal .md-section.half { grid-column: auto; }
+}

@@ -1,6 +1,6 @@
 import { listItems, loadContent } from './content.js';
 import { el, reducedMotion } from './dom.js';
-import { ContentDialog } from './components/content-dialog.js';
+import { CommissionDialog } from './components/commissions.js';
 import { MusicBar, PageFooter } from './components/footer.js';
 import { TerminalHeader } from './components/header.js';
 import { Hero, StatusBar } from './components/hero.js';
@@ -36,7 +36,7 @@ async function boot() {
         const dialogNames = [...new Set(modules.map(module => module.meta.opens).filter(Boolean))];
         const dialogContents = await Promise.all(dialogNames.map(loadContent));
 
-        const dialogs = Object.fromEntries(dialogContents.map(content => [content.name, ContentDialog(content)]));
+        const dialogs = Object.fromEntries(dialogContents.map(content => [content.name, CommissionDialog(content)]));
         const onOpen = name => dialogs[name]?.showModal();
 
         app.replaceChildren(

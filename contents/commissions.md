@@ -1,5 +1,7 @@
 ---
 title: COMMISSION_PROTOCOLS.EXE
+button: MESSAGE ME ON DISCORD
+button_url: https://discordapp.com/users/514314774331523083
 footer: I:S::K:F
 ---
 > **⋗ NOTICE** Due to PayPal and currency conversion fees eating into earnings, all prices are now listed in euros. I apologize for any inconvenience, feel free to ask if you have questions or concerns.
@@ -58,7 +60,7 @@ Always feel free to ask for examples, I don't update those often.
 - Background: +5 to +10 depending on complexity
 - Extra character(s): Half the price of the selected tier
 
-## I WILL DRAW...
+## I WILL DRAW... {half}
 - Creatures / Dragons
 - Ferals / Anthros
 - Pokemon, Fakemon, Pokemon fusions
@@ -66,7 +68,7 @@ Always feel free to ask for examples, I don't update those often.
 - Humans (depending on complexity)
 - If it isn't listed here, honestly just ask!
 
-## I WILL NOT DRAW... {danger}
+## I WILL NOT DRAW... {danger half}
 - Adult content (gore included)
 - Anything against common sense
 
