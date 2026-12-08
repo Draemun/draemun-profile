@@ -1,4 +1,5 @@
 import { el } from '../dom.js';
+import { Scope } from '../hud/scope.js';
 import { renderBlocks } from '../render.js';
 import { GaugeBars, parseGauges } from '../hud/gauges.js';
 import { LinkList } from './links.js';
@@ -26,6 +27,7 @@ export function Module({ meta, blocks }, { onOpen }) {
             meta.label && el('div', { class: 'section-divider', text: meta.label }),
             render(blocks),
             gauges.length > 0 && GaugeBars(gauges),
+            meta.scope && Scope(meta.scope),
             meta.mood && Mood(meta),
             meta.button && el('button', {
                 class: 'neural-link',

@@ -1,6 +1,7 @@
 ---
 title: CURRENT_HYPERFIXATIONS.EXE
 label: ACTIVE PROCESSES
+scope: BRAIN_ACTIVITY
 ---
 - Terraria
 - ULTRAKILL
