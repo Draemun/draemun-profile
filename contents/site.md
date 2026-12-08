@@ -1,7 +1,7 @@
 ---
 name: DRAEMUN
 system: NEURAL_INTERFACE.SYS
-tagline: CHAOS_PROTOCOL INITIATED
+tagline: HELLO_WORLD!
 modules: about, hyperfixations, art, links
 music_artist: Przybyłowicz · Adamczyk · Leonard-Morgan
 music_title: The Rebel Path (Cello Version)
@@ -11,4 +11,4 @@ footer_right: I:S::K:F
 ---
 - I_DRAW_STUFF
 - ADULT | DUMBASS_CERTIFIED
-- THEY/THEM | CHAOS_ENTHUSIAST
+- THEY/THEM | CHAOS_INCARNATE
