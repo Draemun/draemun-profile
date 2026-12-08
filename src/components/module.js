@@ -2,6 +2,7 @@ import { el } from '../dom.js';
 import { renderBlocks } from '../render.js';
 import { GaugeBars, parseGauges } from '../hud/gauges.js';
 import { LinkList } from './links.js';
+import { Poster } from './poster.js';
 import { TaskManager } from './tasks.js';
 
 const layouts = {
@@ -13,17 +14,6 @@ function Mood(meta) {
     return el('div', { class: 'mood-display' }, [
         meta.mood_label && el('div', { class: 'mood-label', text: `${meta.mood_label}:` }),
         el('div', { class: 'mood-text', text: meta.mood }),
-    ]);
-}
-
-function Poster(meta) {
-    return el('div', { class: 'poster' }, [
-        el('img', { src: meta.poster, alt: '', width: 1000, height: 800 }),
-        el('div', { class: 'poster-box' }, [
-            meta.poster_says && el('div', { class: 'poster-bubble' },
-                meta.poster_says.split(' / ').map(line => el('p', { text: line }))),
-            el('img', { src: meta.poster_art, alt: meta.poster_alt }),
-        ]),
     ]);
 }
 
