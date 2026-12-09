@@ -131,6 +131,7 @@ export function Poster(meta) {
     let count = loadNumber(STORAGE_KEY);
     let ripeness = 0;
     let ripeTimer;
+    let picked = false;
     let memes = [];
     let queue = [];
     let last;
@@ -165,7 +166,7 @@ export function Poster(meta) {
         counter.textContent = count > 0 ? `x${count}` : '';
         crown.hidden = count < secret || count >= god;
         hat.hidden = count < god;
-        art.classList.toggle('is-gold', count >= gold);
+        art.classList.toggle('is-gold', count >= gold && !picked);
         label.textContent = count >= god && meta.poster_god_button || meta.poster_button;
     };
 
@@ -224,6 +225,8 @@ export function Poster(meta) {
     };
     const ripen = () => {
         ripeness = Math.min(ripeness + 1, RIPE_STEPS);
+        picked = true;
+        showCount();
         showRipeness();
         hop();
         clearTimeout(ripeTimer);

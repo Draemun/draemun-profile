@@ -1,7 +1,7 @@
 .poster-pear.is-gold > img:first-child,
 .pear-rain.is-gold img,
 .pear-parade img {
-    filter: sepia(1) saturate(4) hue-rotate(calc(-8deg - var(--ripe, 0) * 30deg)) brightness(1.05);
+    filter: sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.05);
 }
 
 .pear-parade {
