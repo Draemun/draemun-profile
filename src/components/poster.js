@@ -4,6 +4,7 @@ import { el, reducedMotion } from '../dom.js';
 const STORAGE_KEY = 'pear-praises';
 const RIPE_STEPS = 5;
 const RIPE_TIME = 8000;
+const RIPE_LABEL = 'Ripen Pear';
 const POLL_WITHIN = 5;
 const PRELOAD = 3;
 const TEXT_TIME = 6000;
@@ -249,11 +250,11 @@ export function Poster(meta) {
                 label,
                 counter,
             ]),
-            meta.poster_ripen_button && el('button', {
+            el('button', {
                 class: 'poster-button poster-ripen',
                 type: 'button',
-                title: meta.poster_ripen_button,
-                'aria-label': meta.poster_ripen_button,
+                title: meta.poster_ripen_button || RIPE_LABEL,
+                'aria-label': meta.poster_ripen_button || RIPE_LABEL,
                 onclick: ripen,
             }, [el('i', { class: 'fa-solid fa-leaf', 'aria-hidden': 'true' })]),
         ]),
