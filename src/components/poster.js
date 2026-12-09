@@ -2,6 +2,8 @@ import { listItems, loadContent } from '../content.js';
 import { el, reducedMotion } from '../dom.js';
 
 const STORAGE_KEY = 'pear-praises';
+const RIPE_STEPS = 5;
+const RIPE_TIME = 8000;
 const POLL_WITHIN = 5;
 const PRELOAD = 3;
 const TEXT_TIME = 6000;
@@ -24,17 +26,17 @@ function shuffle(lines) {
     return result;
 }
 
-function loadCount() {
+function loadNumber(key) {
     try {
-        return Number(localStorage.getItem(STORAGE_KEY)) || 0;
+        return Number(localStorage.getItem(key)) || 0;
     } catch {
         return 0;
     }
 }
 
-function saveCount(count) {
+function saveNumber(key, value) {
     try {
-        localStorage.setItem(STORAGE_KEY, count);
+        localStorage.setItem(key, value);
     } catch {
         return;
     }
@@ -125,7 +127,9 @@ export function Poster(meta) {
         el('img', { src: meta.poster, alt: '', width: 1000, height: 800 }),
         box,
     ]);
-    let count = loadCount();
+    let count = loadNumber(STORAGE_KEY);
+    let ripeness = 0;
+    let ripeTimer;
     let memes = [];
     let queue = [];
     let last;
@@ -164,7 +168,7 @@ export function Poster(meta) {
         label.textContent = count >= god && meta.poster_god_button || meta.poster_button;
     };
 
-    const celebrate = () => {
+    const hop = () => {
         if (reducedMotion) return;
         art.animate([
             { transform: 'none' },
@@ -173,6 +177,11 @@ export function Poster(meta) {
             { transform: 'scale(1.1, 0.88)', offset: 0.8 },
             { transform: 'none' },
         ], { duration: 550, easing: 'ease-out' });
+    };
+
+    const celebrate = () => {
+        hop();
+        if (reducedMotion) return;
         const plus = el('span', { class: 'poster-plus', 'aria-hidden': 'true', text: '+1' });
         plus.style.right = `${6 + Math.random() * 26}%`;
         plus.addEventListener('animationend', () => plus.remove());
@@ -181,7 +190,7 @@ export function Poster(meta) {
 
     const praise = () => {
         count += 1;
-        saveCount(count);
+        saveNumber(STORAGE_KEY, count);
         showCount();
         celebrate();
         if (count === god) {
@@ -209,6 +218,20 @@ export function Poster(meta) {
         }
     };
 
+    const showRipeness = () => {
+        art.style.setProperty('--ripe', ripeness / RIPE_STEPS);
+    };
+    const ripen = () => {
+        ripeness = Math.min(ripeness + 1, RIPE_STEPS);
+        showRipeness();
+        hop();
+        clearTimeout(ripeTimer);
+        ripeTimer = setTimeout(() => {
+            ripeness = 0;
+            showRipeness();
+        }, RIPE_TIME);
+    };
+
     greet();
     showCount();
     fillQueue();
@@ -221,9 +244,18 @@ export function Poster(meta) {
 
     return el('div', { class: 'poster' }, [
         stage,
-        meta.poster_button && el('button', { class: 'poster-button', type: 'button', onclick: praise }, [
-            label,
-            counter,
+        el('div', { class: 'poster-actions' }, [
+            meta.poster_button && el('button', { class: 'poster-button', type: 'button', onclick: praise }, [
+                label,
+                counter,
+            ]),
+            meta.poster_ripen_button && el('button', {
+                class: 'poster-button poster-ripen',
+                type: 'button',
+                title: meta.poster_ripen_button,
+                'aria-label': meta.poster_ripen_button,
+                onclick: ripen,
+            }, [el('i', { class: 'fa-solid fa-leaf', 'aria-hidden': 'true' })]),
         ]),
     ]);
 }

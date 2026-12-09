@@ -18,6 +18,7 @@ poster_gold_says: 1000 PRAISES?!?! / Behold... GOLDEN PEAR
 poster_god: 10000
 poster_god_says: 10.000 PRAISES. /[Status] Pear ascended / Please drink some water
 poster_god_button: Worship Pear
+poster_ripen_button: Ripen Pear
 ---
 - Digital artist
 - I mostly draw OCs (and whatever else catches my brain)

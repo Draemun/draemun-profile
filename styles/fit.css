@@ -110,7 +110,7 @@
         inset: 8.33% 0 5% 20%;
     }
 
-    .is-compact .poster-button {
+    .is-compact .poster-actions {
         bottom: 9%;
     }
 }

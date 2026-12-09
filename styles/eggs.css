@@ -1,7 +1,7 @@
 .poster-pear.is-gold > img:first-child,
 .pear-rain.is-gold img,
 .pear-parade img {
-    filter: sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.05);
+    filter: sepia(1) saturate(4) hue-rotate(calc(-8deg - var(--ripe, 0) * 30deg)) brightness(1.05);
 }
 
 .pear-parade {
@@ -93,4 +93,37 @@
     25% { filter: hue-rotate(90deg); }
     50% { filter: hue-rotate(200deg); }
     75% { filter: hue-rotate(290deg); }
+}
+
+.poster-ripen {
+    --cut: 8px;
+    width: 38px;
+    padding: 0;
+    font-size: 1rem;
+}
+
+.poster-pear > img:first-child {
+    filter: hue-rotate(calc(var(--ripe, 0) * -50deg)) saturate(calc(1 + var(--ripe, 0) * 1.4));
+    transition: filter 1.2s;
+}
+
+.poster-button {
+    padding-inline: 0.85rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.poster-actions {
+    gap: 0.35rem;
+}
+
+@container (441px <= width <= 540px) {
+    .poster-button {
+        padding-inline: 0.65rem;
+        font-size: 0.7rem;
+    }
+
+    .poster-ripen {
+        width: 34px;
+    }
 }

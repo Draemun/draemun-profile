@@ -317,12 +317,17 @@
     transform: rotate(45deg);
 }
 
-.poster-button {
-    --cut: 12px;
-    --fill: var(--gold);
+.poster-actions {
     position: absolute;
     left: 22.4%;
     bottom: 17%;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.poster-button {
+    --cut: 12px;
+    --fill: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -366,10 +371,13 @@
 }
 
 @container (max-width: 440px) {
-    .poster-button {
+    .poster-actions {
         position: static;
-        width: calc(100% - 2.5rem);
         margin: 0 1.25rem 1rem;
+    }
+
+    .poster-actions > :first-child {
+        flex: 1;
     }
 }
 
