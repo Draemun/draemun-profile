@@ -15,9 +15,11 @@ poster_secret: 100
 poster_secret_says: {count} PRAISES?! / I'm the coolest Pear ever :D!!
 poster_gold: 1000
 poster_gold_says: 1000 PRAISES?!?! / Behold... GOLDEN PEAR
+poster_gold_every: 500
 poster_god: 10000
-poster_god_says: 10.000 PRAISES. /[Status] Pear ascended / Please drink some water
+poster_god_says: 10.000 PRAISES. / [Status] Pear ascended / Please drink some water
 poster_god_button: Worship Pear
+poster_god_every: 1000
 poster_ripen_button: Ripen Pear
 ---
 - Digital artist

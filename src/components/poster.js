@@ -16,6 +16,8 @@ const CONGA = 9;
 const CONFETTI = ['#ff3d6e', '#f0b429', '#ffffff', '#3df0c8', '#8a5cff'];
 const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)\)/;
 
+const isRepeat = (count, start, every) => count > start && (count - start) % every === 0;
+
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
 
 function shuffle(lines) {
@@ -112,6 +114,8 @@ export function Poster(meta) {
     const secret = Number(meta.poster_secret) || Infinity;
     const gold = Number(meta.poster_gold) || Infinity;
     const god = Number(meta.poster_god) || Infinity;
+    const goldEvery = Number(meta.poster_gold_every) || Infinity;
+    const godEvery = Number(meta.poster_god_every) || Infinity;
     const crown = el('img', { class: 'poster-crown', src: 'art/crown.svg', alt: '' });
     const hat = el('img', { class: 'poster-hat', src: 'art/party-hat.svg', alt: '' });
     const art = el('div', { class: 'poster-pear' }, [
@@ -190,28 +194,40 @@ export function Poster(meta) {
         box.append(plus);
     };
 
+    const party = () => {
+        if (reducedMotion) return;
+        confetti();
+        congaLine(meta.poster_art);
+        stage.classList.add('is-party');
+        setTimeout(() => stage.classList.remove('is-party'), PARTY_TIME);
+    };
+    const parade = amount => {
+        if (reducedMotion) return;
+        rainPears(meta.poster_art, amount, true);
+        paradePear(meta.poster_art);
+    };
+    const secretSays = () => splitLines(meta.poster_secret_says.replace('{count}', count));
+
     const praise = () => {
         count += 1;
         saveNumber(STORAGE_KEY, count);
         showCount();
         celebrate();
         if (count === god) {
-            if (!reducedMotion) {
-                confetti();
-                congaLine(meta.poster_art);
-                stage.classList.add('is-party');
-                setTimeout(() => stage.classList.remove('is-party'), PARTY_TIME);
-            }
+            party();
             sayFor(splitLines(meta.poster_god_says), MILESTONE_TIME);
         } else if (count === gold) {
-            if (!reducedMotion) {
-                rainPears(meta.poster_art, 120, true);
-                paradePear(meta.poster_art);
-            }
+            parade(120);
             sayFor(splitLines(meta.poster_gold_says), MILESTONE_TIME);
+        } else if (isRepeat(count, god, godEvery)) {
+            party();
+            sayFor(secretSays(), MILESTONE_TIME);
+        } else if (isRepeat(count, gold, goldEvery)) {
+            parade(45);
+            sayFor(secretSays(), MILESTONE_TIME);
         } else if (count % secret === 0) {
             if (!reducedMotion) rainPears(meta.poster_art, 45, count >= gold);
-            sayFor(splitLines(meta.poster_secret_says.replace('{count}', count)), SECRET_TIME);
+            sayFor(secretSays(), SECRET_TIME);
         } else if (queue.length > 0) {
             last = queue.pop();
             sayFor([last], last instanceof Element ? PICTURE_TIME : TEXT_TIME);
