@@ -29,3 +29,68 @@
     from { transform: translateX(-100%); }
     to { transform: translateX(100vw); }
 }
+
+.poster-pear .poster-hat {
+    position: absolute;
+    top: -15%;
+    left: 36%;
+    width: 34%;
+    transform: rotate(-12deg);
+}
+
+.poster-pear .poster-hat[hidden] {
+    display: none;
+}
+
+.confetti span {
+    position: absolute;
+    top: -30px;
+    width: 9px;
+    height: 15px;
+    border: 1px solid #000;
+    animation: pear-fall 3s linear both;
+}
+
+.pear-conga {
+    position: fixed;
+    bottom: -1vh;
+    left: 0;
+    z-index: 1002;
+    display: flex;
+    gap: 2vh;
+    height: 24vh;
+    pointer-events: none;
+    animation: pear-parade 11s linear forwards;
+}
+
+.pear-conga-dancer {
+    position: relative;
+    height: 100%;
+    transform-origin: 50% 100%;
+    animation: dance 0.8s ease-in-out infinite;
+}
+
+.pear-conga-dancer img:first-child {
+    display: block;
+    height: 100%;
+    filter: hue-rotate(var(--hue));
+}
+
+.pear-conga-hat {
+    position: absolute;
+    top: -16%;
+    left: 34%;
+    width: 36%;
+    transform: rotate(-12deg);
+}
+
+.is-party > img {
+    animation: disco 0.5s steps(1) infinite;
+}
+
+@keyframes disco {
+    0% { filter: none; }
+    25% { filter: hue-rotate(90deg); }
+    50% { filter: hue-rotate(200deg); }
+    75% { filter: hue-rotate(290deg); }
+}
