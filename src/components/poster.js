@@ -6,6 +6,8 @@ const POLL_WITHIN = 5;
 const PRELOAD = 3;
 const TEXT_TIME = 6000;
 const PICTURE_TIME = 8000;
+const SECRET_TIME = 10000;
+const MILESTONE_TIME = 12000;
 const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)\)/;
 
 const splitLines = value => (value || '').split(' / ').filter(Boolean);
@@ -43,8 +45,8 @@ async function loadMemes(name) {
         .map(([, alt, src]) => el('img', { class: 'poster-picture', loading: 'lazy', src, alt }));
 }
 
-function rainPears(src) {
-    const rain = el('div', { class: 'pear-rain', 'aria-hidden': 'true' }, Array.from({ length: 45 }, () => {
+function rainPears(src, amount, gold) {
+    const rain = el('div', { class: gold ? 'pear-rain is-gold' : 'pear-rain', 'aria-hidden': 'true' }, Array.from({ length: amount }, () => {
         const pear = el('img', { src, alt: '' });
         pear.style.left = `${Math.random() * 100}%`;
         pear.style.height = `${50 + Math.random() * 80}px`;
@@ -57,10 +59,22 @@ function rainPears(src) {
     setTimeout(() => rain.remove(), 7200);
 }
 
+function paradePear(src) {
+    const parade = el('div', { class: 'pear-parade', 'aria-hidden': 'true' }, [
+        el('div', { class: 'pear-parade-dancer' }, [el('img', { src, alt: '' })]),
+    ]);
+    parade.addEventListener('animationend', event => {
+        if (event.target === parade) parade.remove();
+    });
+    document.body.append(parade);
+}
+
 export function Poster(meta) {
     const greeting = splitLines(meta.poster_says);
     const thanks = splitLines(meta.poster_thanks);
     const secret = Number(meta.poster_secret) || Infinity;
+    const gold = Number(meta.poster_gold) || Infinity;
+    const god = Number(meta.poster_god) || Infinity;
     const crown = el('img', { class: 'poster-crown', src: 'art/crown.svg', alt: '' });
     const art = el('div', { class: 'poster-pear' }, [
         el('img', { src: meta.poster_art, alt: meta.poster_alt }),
@@ -69,6 +83,7 @@ export function Poster(meta) {
     const poll = meta.poster_poll && el('img', { class: 'poster-picture', src: meta.poster_poll, alt: meta.poster_poll_alt });
     const bubble = el('div', { class: 'poster-bubble' });
     const counter = el('span', { class: 'poster-count' });
+    const label = el('span');
     const box = el('div', { class: 'poster-box' }, [bubble, art]);
     let count = loadCount();
     let memes = [];
@@ -104,6 +119,8 @@ export function Poster(meta) {
     const showCount = () => {
         counter.textContent = count > 0 ? `x${count}` : '';
         crown.hidden = count < secret;
+        art.classList.toggle('is-gold', count >= gold);
+        label.textContent = count >= god && meta.poster_god_button || meta.poster_button;
     };
 
     const celebrate = () => {
@@ -126,9 +143,18 @@ export function Poster(meta) {
         saveCount(count);
         showCount();
         celebrate();
-        if (count % secret === 0) {
-            if (!reducedMotion) rainPears(meta.poster_art);
-            sayFor(splitLines(meta.poster_secret_says.replace('{count}', count)), 10000);
+        if (count === god) {
+            if (!reducedMotion) {
+                rainPears(meta.poster_art, 120, true);
+                paradePear(meta.poster_art);
+            }
+            sayFor(splitLines(meta.poster_god_says), MILESTONE_TIME);
+        } else if (count === gold) {
+            if (!reducedMotion) rainPears(meta.poster_art, 120, true);
+            sayFor(splitLines(meta.poster_gold_says), MILESTONE_TIME);
+        } else if (count % secret === 0) {
+            if (!reducedMotion) rainPears(meta.poster_art, 45, count >= gold);
+            sayFor(splitLines(meta.poster_secret_says.replace('{count}', count)), SECRET_TIME);
         } else if (queue.length > 0) {
             last = queue.pop();
             sayFor([last], last instanceof Element ? PICTURE_TIME : TEXT_TIME);
@@ -153,7 +179,7 @@ export function Poster(meta) {
             box,
         ]),
         meta.poster_button && el('button', { class: 'poster-button', type: 'button', onclick: praise }, [
-            el('span', { text: meta.poster_button }),
+            label,
             counter,
         ]),
     ]);

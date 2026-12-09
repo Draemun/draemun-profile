@@ -1,0 +1,31 @@
+.poster-pear.is-gold > img:first-child,
+.pear-rain.is-gold img,
+.pear-parade img {
+    filter: sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.05);
+}
+
+.pear-parade {
+    position: fixed;
+    bottom: -2vh;
+    left: 0;
+    z-index: 1002;
+    height: 55vh;
+    pointer-events: none;
+    animation: pear-parade 9s linear forwards;
+}
+
+.pear-parade-dancer {
+    height: 100%;
+    transform-origin: 50% 100%;
+    animation: dance 0.8s ease-in-out infinite;
+}
+
+.pear-parade img {
+    display: block;
+    height: 100%;
+}
+
+@keyframes pear-parade {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100vw); }
+}
