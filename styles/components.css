@@ -74,7 +74,7 @@
     border-left: 2px solid transparent;
     font-size: 0.95rem;
     color: var(--gold-text);
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .data-line::before {
@@ -86,7 +86,6 @@
 }
 
 .data-line:hover {
-    padding-left: 1rem;
     border-left-color: var(--gold);
     background: var(--gold-wash);
     color: var(--gold);
@@ -222,10 +221,6 @@
     color: var(--gold);
 }
 
-.neural-link:hover .neural-link-arrow {
-    transform: translateX(4px);
-}
-
 .link-list {
     list-style: none;
     display: flex;
@@ -262,7 +257,6 @@
 .link-node:hover {
     background-color: rgba(240, 180, 41, 0.08);
     border-color: var(--gold);
-    transform: translateX(4px);
     box-shadow: none;
 }
 
@@ -315,7 +309,6 @@
 
 .link-node:hover .link-arrow {
     color: var(--gold);
-    transform: translateX(4px);
 }
 
 .md-section {
@@ -374,7 +367,6 @@
 
 .card:hover {
     border-color: var(--gold);
-    transform: translateY(-3px);
     box-shadow: none;
 }
 
@@ -464,11 +456,6 @@
     height: 100%;
     object-fit: cover;
     object-position: 25% 0;
-    transition: transform 0.4s var(--ease);
-}
-
-.gallery-item:hover img {
-    transform: scale(1.06);
 }
 
 .gallery-caption {
